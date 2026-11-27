@@ -8,6 +8,6 @@ def is_prime(n: int) -> bool:
 print("Проверка на простоту чисел из отрезка [1, 20]:")
 for num in range(1, 21):
     if is_prime(num):
-        print(f"Число {num} - простое")
+        print(f"Число {num} - простое.")
     else:
-        print(f"Число {num} - не простое")
+        print(f"Число {num} - не простое.")
