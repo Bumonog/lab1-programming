@@ -1,43 +1,21 @@
-def sum_digits(n: int) -> int:
-    """Сумма цифр числа."""
-    if n < 10:
-        return n
-    return n % 10 + sum_digits(n // 10)
+from log_utils import *
+import log_utils
 
+log_utils._log_info("Программа запущена")
 
-def reverse_string(s: str) -> str:
-    """Переворот строки."""
-    if len(s) <= 1:
-        return s
-    return reverse_string(s[1:]) + s[0]
+name = safe_str("Введите имя: ", min_len=2, max_len=30)
 
+age = safe_int(
+        "Введите возраст: ",
+        min_value=1,
+        max_value=120
+    )
 
-def is_palindrome(s: str) -> bool:
-    """Проверка палиндрома."""
-    if len(s) <= 1:
-        return True
-    if s[0] != s[-1]:
-        return False
-    return is_palindrome(s[1:-1])
+salary = safe_float(
+        "Введите зарплату: ",
+        min_value=0,
+        default=1000.0
+    )
 
-
-def binary_search(arr, target, low=0, high=None):
-    """Бинарный поиск."""
-    if high is None:
-        high = len(arr) - 1
-    if low > high:
-        return -1
-    mid = (low + high) // 2
-    if arr[mid] == target:
-        return mid
-    elif arr[mid] < target:
-        return binary_search(arr, target, mid + 1, high)
-    else:
-        return binary_search(arr, target, low, mid - 1)
-
-
-# Тесты
-print(sum_digits(12345))
-print(reverse_string("Python"))
-print(is_palindrome("racecar"))
-print(binary_search([1, 2, 3, 4, 5], 3))
+    
+log_utils._log_info("Программа завершена")
